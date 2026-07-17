@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
-    
+
     <style>
         body {
             background-color: #0B1117; /* Màu nền tối xanh đen giống thiết kế */
@@ -77,10 +77,34 @@
     </div>
 </nav>
 
-    <main>
+   <main>
         @yield('content')
     </main>
 
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="custom-footer py-5 mt-5">
+        <div class="container text-center">
+            <!-- Tên thương hiệu màu Cyan -->
+            <h4 class="fw-bold mb-4 footer-brand">ELITE COLLECT</h4>
+            
+            <!-- Danh sách các link -->
+            <div class="d-flex justify-content-center gap-4 mb-4 flex-wrap">
+                <a href="#" class="footer-link">PRIVACY</a>
+                <a href="#" class="footer-link">TERMS</a>
+                <a href="#" class="footer-link">SHIPPING</a>
+                <a href="#" class="footer-link">SUPPORT</a>
+            </div>
+            
+            <!-- Dòng bản quyền -->
+            <p class="footer-copyright mb-0">
+                &copy; {{ date('Y') }} ELITE COLLECT. ALL RIGHTS RESERVED.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

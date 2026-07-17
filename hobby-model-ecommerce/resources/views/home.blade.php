@@ -56,39 +56,117 @@
         @endforeach
     </div>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- ==========================================
+         SECTION 1: RECOMMENDED FOR YOU
+    =========================================== -->
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-5">
         <h3 class="fw-bold mb-0">Recommended For You</h3>
         <a href="#" class="text-cyan text-decoration-none" style="font-size: 0.9rem;">View All &rsaquo;</a>
     </div>
 
-    <div class="row g-4">
-        @foreach($products as $product)
+    <div class="row g-4 mb-5">
+        @foreach($recommendedProducts as $product)
             <div class="col-12 col-md-6 col-lg-3">
                 <div class="product-card h-100 p-3 position-relative">
                     <div class="position-absolute top-0 start-0 p-3 z-3">
-                        
-                        <!-- CẬP NHẬT 1: Dùng biến series_name thay vì category name -->
                         <span class="badge bg-dark border border-secondary mb-1">
                             {{ strtoupper($product->series_name ?? 'COLLECTION') }}
                         </span><br>
-                        
-                        <!-- CẬP NHẬT 2: Gọi thẳng điểm CRM từ Database -->
                         <span class="badge-crm">
                             <i class="bi bi-database me-1"></i>+{{ $product->reward_points }} Pts
                         </span>
                     </div>
                     
-                    <!-- CẬP NHẬT 3: Cơ chế xử lý link ảnh thông minh đã được thêm vào -->
                     <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : asset('storage/' . $product->image_url) }}" class="img-fluid rounded mb-3 w-100" style="object-fit: cover; height: 250px;" alt="{{ $product->name }}">
                     
                     <div class="d-flex justify-content-between align-items-end">
                         <div>
                             <h6 class="text-white fw-bold mb-1">{{ \Illuminate\Support\Str::limit($product->name, 20) }}</h6>
-                            
-                            <!-- CẬP NHẬT 4: Chuyển đổi định dạng giá sang USD ($) -->
                             <span class="text-secondary">${{ number_format($product->price, 2) }}</span>
                         </div>
                         <button class="btn-cart-sm"><i class="bi bi-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <!-- ==========================================
+         SECTION 2: AVAILABLE NOW
+    =========================================== -->
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-5">
+        <h3 class="fw-bold mb-0">Available Now</h3>
+        <a href="#" class="text-secondary text-decoration-none" style="font-size: 0.9rem;">View All &rsaquo;</a>
+    </div>
+
+    <div class="row g-4 mb-5">
+        @foreach($availableProducts as $product)
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="product-card h-100 p-3 position-relative">
+                    <!-- Tem In Stock màu xanh lá -->
+                    <div class="position-absolute top-0 end-0 p-3 z-3">
+                        <span class="badge bg-success text-white" style="background-color: #198754 !important;">In Stock</span>
+                    </div>
+
+                    <div class="position-absolute top-0 start-0 p-3 z-3">
+                        <span class="badge bg-dark border border-secondary mb-1">
+                            {{ strtoupper($product->series_name ?? 'COLLECTION') }}
+                        </span><br>
+                        <span class="badge-crm">
+                            <i class="bi bi-database me-1"></i>+{{ $product->reward_points }} Pts
+                        </span>
+                    </div>
+                    
+                    <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : asset('storage/' . $product->image_url) }}" class="img-fluid rounded mb-3 w-100" style="object-fit: cover; height: 250px;" alt="{{ $product->name }}">
+                    
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                            <h6 class="text-white fw-bold mb-1">{{ \Illuminate\Support\Str::limit($product->name, 20) }}</h6>
+                            <span class="text-secondary">${{ number_format($product->price, 2) }}</span>
+                        </div>
+                        <button class="btn-cart-sm"><i class="bi bi-cart-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+    <!-- ==========================================
+         SECTION 3: PRE-ORDER (Sắp ra mắt)
+    =========================================== -->
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-5">
+        <h3 class="fw-bold mb-0">Pre-Order</h3>
+        <a href="#" class="text-warning text-decoration-none" style="font-size: 0.9rem;">View Timeline &rsaquo;</a>
+    </div>
+
+    <div class="row g-4 mb-5">
+        @foreach($preOrderProducts as $product)
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="product-card h-100 p-3 position-relative border-warning" style="border-color: rgba(255, 193, 7, 0.3) !important;">
+                    
+                    <!-- Tem Pre-order màu cam -->
+                    <div class="position-absolute top-0 end-0 p-3 z-3">
+                        <span class="badge bg-warning text-dark">Pre-Order</span>
+                    </div>
+
+                    <div class="position-absolute top-0 start-0 p-3 z-3">
+                        <span class="badge bg-dark border border-secondary mb-1">
+                            {{ strtoupper($product->series_name ?? 'COLLECTION') }}
+                        </span><br>
+                        <span class="badge-crm">
+                            <i class="bi bi-database me-1"></i>+{{ $product->reward_points }} Pts
+                        </span>
+                    </div>
+                    
+                    <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : asset('storage/' . $product->image_url) }}" class="img-fluid rounded mb-3 w-100" style="object-fit: cover; height: 250px; filter: contrast(1.1);" alt="{{ $product->name }}">
+                    
+                    <div class="d-flex justify-content-between align-items-end">
+                        <div>
+                            <h6 class="text-white fw-bold mb-1">{{ \Illuminate\Support\Str::limit($product->name, 20) }}</h6>
+                            <span class="text-warning fw-bold">${{ number_format($product->price, 2) }}</span>
+                        </div>
+                        <!-- Nút đặt cọc thay vì thêm vào giỏ hàng -->
+                        <button class="btn btn-outline-warning btn-sm rounded-3" style="font-size: 0.8rem; padding: 6px 12px;">Deposit</button>
                     </div>
                 </div>
             </div>

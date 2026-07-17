@@ -10,12 +10,17 @@ class HomeController extends Controller
 {
     public function index()
     {
-        // Lấy tất cả danh mục
-        $categories = Category::all();
+         $categories = Category::all();
         
-        // Lấy các sản phẩm được đánh dấu "is_recommended"
-        $products = Product::where('is_recommended', true)->get();
+        // 1. Sản phẩm gợi ý 
+        $recommendedProducts = Product::where('is_recommended', true)->take(4)->get();
+        
+        // 2. Sản phẩm Available 
+        $availableProducts = Product::where('status', 'available')->take(8)->get();
+        
+        // 3. Sản phẩm Pre-order 
+        $preOrderProducts = Product::where('status', 'pre_order')->take(4)->get();
 
-        return view('home', compact('products', 'categories'));
+        return view('home', compact('categories', 'recommendedProducts', 'availableProducts', 'preOrderProducts'));
     }
 }

@@ -22,7 +22,7 @@ return new class extends Migration
             $table->integer('reward_points')->default(0); // Điểm CRM (+150 Pts)
             $table->boolean('is_recommended')->default(false); // Check xem có hiển thị ra trang chủ không
             $table->text('description')->nullable(); // Chi tiết
-            $table->integer('stock')->default(0); // Tồn kho
+            $table->enum('status', ['available', 'pre_order', 'out_of_stock'])->default('available');
             $table->timestamps();
     });
     }
