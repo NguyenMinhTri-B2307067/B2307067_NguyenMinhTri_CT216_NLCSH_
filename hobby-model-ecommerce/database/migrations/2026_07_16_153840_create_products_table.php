@@ -12,15 +12,18 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-        $table->id();
-        $table->foreignId('category_id')->constrained('categories')->onDelete('cascade');
-        $table->string('name');
-        $table->string('slug')->unique();
-        $table->decimal('price', 15, 2); // Kiểu số thực lưu giá tiền
-        $table->integer('stock')->default(0); // Tồn kho
-        $table->text('description')->nullable();
-        $table->string('image_url')->nullable();
-        $table->timestamps();
+            $table->id();
+            $table->foreignId('category_id')->constrained()->onDelete('cascade'); // Khóa ngoại
+            $table->string('name'); // Shadow Strider M...
+            $table->string('slug')->unique();
+            $table->string('series_name')->nullable(); // Nhãn góc trái (CYBER SERIES, MECHA CORE)
+            $table->string('image_url'); // Đường dẫn ảnh
+            $table->decimal('price', 10, 2); // Lưu giá tiền đô la Mỹ (VD: 299.99)
+            $table->integer('reward_points')->default(0); // Điểm CRM (+150 Pts)
+            $table->boolean('is_recommended')->default(false); // Check xem có hiển thị ra trang chủ không
+            $table->text('description')->nullable(); // Chi tiết
+            $table->integer('stock')->default(0); // Tồn kho
+            $table->timestamps();
     });
     }
 

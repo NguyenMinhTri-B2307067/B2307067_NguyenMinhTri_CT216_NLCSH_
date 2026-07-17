@@ -3,9 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elite Collect - E-commerce</title>
+    <title>NMT Collect - E-commerce</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
     
     <style>
         body {
@@ -23,29 +25,57 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3">
-        <div class="container">
-            <a class="navbar-brand fw-bold text-white tracking-wide" href="/">ELITE COLLECT</a>
-            
-            <div class="collapse navbar-collapse justify-content-center">
-                <ul class="navbar-nav mb-2 mb-lg-0 gap-4">
-                    <li class="nav-item"><a class="nav-link active text-white" href="#" style="border-bottom: 2px solid #66E8E8;">Home</a></li>
-                    <li class="nav-item"><a class="nav-link text-secondary" href="#">Explore</a></li>
-                    <li class="nav-item"><a class="nav-link text-secondary" href="#">New Arrivals</a></li>
-                </ul>
-            </div>
+    <nav class="navbar navbar-expand-lg custom-navbar py-3 sticky-top">
+    <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold fs-4" href="#" style="color: #B5F5F5; letter-spacing: 0.5px;">ELITE COLLECT</a>
 
-            <div class="d-flex align-items-center gap-3">
-                <div class="input-group input-group-sm" style="width: 200px;">
-                    <span class="input-group-text bg-transparent border-0 text-secondary" style="position: absolute; z-index: 10; margin-top: 2px;"><i class="bi bi-search"></i></span>
-                    <input type="text" class="form-control search-bar ps-5" placeholder="Search collection...">
+        <!-- Nút Toggler cho giao diện Mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Khối Menu và Tool bên phải -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            
+            <!-- Menu Items nằm ở giữa (dùng mx-auto) -->
+            <ul class="navbar-nav mx-auto gap-4">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Explore</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#">New Arrivals</a>
+                </li>
+            </ul>
+
+            <!-- Khu vực bên phải (Tìm kiếm, Icons, Avatar) -->
+            <div class="d-flex align-items-center gap-4">
+                
+                <!-- Thanh tìm kiếm -->
+                <div class="search-box position-relative">
+                    <i class="bi bi-search position-absolute top-50 translate-middle-y text-secondary ms-3"></i>
+                    <input type="text" class="form-control border-0 rounded-pill ps-5 pe-3 py-2" placeholder="Search collection..." style="width: 260px;">
                 </div>
-                <a href="#" class="text-white fs-5"><i class="bi bi-cart2"></i></a>
-                <a href="#" class="text-white fs-5"><i class="bi bi-bell"></i></a>
-                <img src="https://ui-avatars.com/api/?name=Admin&background=66E8E8&color=000" alt="User" class="rounded-circle" width="32" height="32">
+
+                <!-- Icon Giỏ hàng & Chuông thông báo -->
+                <div class="d-flex gap-3">
+                    <a href="#" class="text-decoration-none fs-5 icon-hover"><i class="bi bi-cart2"></i></a>
+                    <a href="#" class="text-decoration-none fs-5 icon-hover"><i class="bi bi-bell"></i></a>
+                </div>
+
+                <!-- Ảnh Avatar User -->
+                <a href="#">
+                    <!-- Tôi để sẵn khung viền tròn, ông có thể gắn tấm avatar nhân vật Luffy mà ông hay tự design vào vị trí cái link placeholder này cho ngầu nhé -->
+                    <img src="https://via.placeholder.com/40/141C25/B5F5F5?text=U" alt="User Avatar" class="rounded-circle border border-secondary" width="40" height="40" style="object-fit: cover;">
+                </a>
             </div>
+            
         </div>
-    </nav>
+    </div>
+</nav>
 
     <main>
         @yield('content')

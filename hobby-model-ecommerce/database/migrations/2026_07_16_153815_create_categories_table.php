@@ -12,11 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table) {
-        $table->id();
-        $table->string('name');
-        $table->string('slug')->unique(); // Đường dẫn chuẩn SEO
-        $table->text('description')->nullable();
-        $table->timestamps();
+            $table->id();
+            $table->string('name'); // Tên hiển thị (Marvel, Anime...)
+            $table->string('slug')->unique(); // URL thân thiện
+            $table->timestamps();
     });
     }
 
