@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/navbar.css') }}">
 
+    <link rel="stylesheet" href="{{ asset('css/live-search.css') }}">
+
     @stack('styles')
 
     <style>
@@ -55,25 +57,37 @@
                 </li>
             </ul>
 
-            <!-- Khu vực bên phải (Tìm kiếm, Icons, Avatar) -->
-            <div class="d-flex align-items-center gap-4">
-                
-                <!-- Thanh tìm kiếm -->
-                <div class="search-box position-relative">
-                    <i class="bi bi-search position-absolute top-50 translate-middle-y text-secondary ms-3"></i>
-                    <input type="text" class="form-control border-0 rounded-pill ps-5 pe-3 py-2" placeholder="Search collection..." style="width: 260px;">
+           <div class="d-flex align-items-center gap-4 ms-auto">
+    
+                <!-- 1. THANH TÌM KIẾM -->
+                <div class="search-container position-relative" style="width: 320px;">
+                    <form action="/search" method="GET" class="m-0 position-relative">
+                        <i class="bi bi-search position-absolute search-icon-left"></i>
+                        <input type="text" name="keyword" class="form-control shadow-none elite-search-input" 
+                            id="search-keyword" placeholder="Search collection..." autocomplete="off">
+                    </form>
+                    <div id="search-results-box" class="position-absolute w-100 bg-dark border border-secondary rounded mt-2 d-none shadow-lg" 
+                        style="z-index: 1050; max-height: 400px; overflow-y: auto;">
+                    </div>
                 </div>
 
-                <!-- Icon Giỏ hàng & Chuông thông báo -->
-                <div class="d-flex gap-3">
-                    <a href="#" class="text-decoration-none fs-5 icon-hover"><i class="bi bi-cart2"></i></a>
-                    <a href="#" class="text-decoration-none fs-5 icon-hover"><i class="bi bi-bell"></i></a>
+                <!-- 2. CÁC ICON HÀNH ĐỘNG (Giỏ hàng & Thông báo) -->
+                <!-- Thêm d-flex gap-3 để tách 2 icon ra một chút -->
+                <div class="d-flex align-items-center gap-3">
+                    <a href="#" class="text-white text-decoration-none fs-5 transition-opacity" style="opacity: 0.8;">
+                        <i class="bi bi-cart2"></i>
+                    </a>
+                    <a href="#" class="text-white text-decoration-none fs-5 transition-opacity" style="opacity: 0.8;">
+                        <i class="bi bi-bell"></i>
+                    </a>
                 </div>
 
-                <!-- Ảnh Avatar User -->
+                <!-- 3. AVATAR USER -->
                 <a href="#">
-                    <!-- Tôi để sẵn khung viền tròn, ông có thể gắn tấm avatar nhân vật Luffy mà ông hay tự design vào vị trí cái link placeholder này cho ngầu nhé -->
-                    <img src="https://via.placeholder.com/40/141C25/B5F5F5?text=U" alt="User Avatar" class="rounded-circle border border-secondary" width="40" height="40" style="object-fit: cover;">
+                    <!-- Fix cứng width, height và dùng object-fit để dù ảnh có lỗi cũng ra hình tròn đều, không phá layout -->
+                    <img src="/duong-dan-anh-cua-ong.jpg" alt="User" 
+                        class="rounded-circle border border-secondary" 
+                        style="width: 40px; height: 40px; object-fit: cover;">
                 </a>
             </div>
             
@@ -110,6 +124,7 @@
 
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/live-search.js') }}"></script>
 
     @stack('scripts')
 </body>

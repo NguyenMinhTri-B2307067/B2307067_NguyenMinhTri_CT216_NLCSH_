@@ -34,17 +34,39 @@
     border-radius: 2px;
 }
 
-/* Thanh tìm kiếm */
-.search-box input {
-    background-color: #141C25 !important;
-    color: #E5E7EB !important;
-    font-size: 0.9rem;
+/* Custom Style cho thanh tìm kiếm */
+.elite-search-input {
+    background-color: #202428 !important; /* Màu nền tối xám giống ảnh */
+    border: 1px solid transparent !important;
+    border-radius: 8px !important; /* Bo góc mềm mại */
+    color: #e9ecef !important;
+    padding-left: 42px !important; /* Đẩy chữ sang phải nhường chỗ cho icon */
+    padding-right: 15px !important;
+    height: 40px;
+    transition: all 0.2s ease;
 }
-.search-box input:focus {
-    box-shadow: 0 0 0 2px rgba(181, 245, 245, 0.2);
+
+/* Màu chữ mờ cho placeholder */
+.elite-search-input::placeholder {
+    color: #8fa0b1 !important; 
+    font-size: 0.95rem;
 }
-.search-box input::placeholder {
-    color: #8B949E;
+
+/* Hiệu ứng khi click chuột vào ô search */
+.elite-search-input:focus {
+    background-color: #272c31 !important; /* Sáng lên một xíu xiu */
+    border-color: #3d454d !important; /* Hiện viền mờ */
+    box-shadow: none !important;
+}
+
+/* Căn chỉnh icon kính lúp */
+.search-icon-left {
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8fa0b1; /* Màu icon tệp với màu placeholder */
+    font-size: 1rem;
+    pointer-events: none; /* Cực kỳ quan trọng: Để click trúng icon vẫn tính là click vào ô input */
 }
 
 /* Hiệu ứng hover cho Icon Giỏ hàng & Thông báo */
@@ -55,4 +77,9 @@
 .icon-hover:hover {
     color: #B5F5F5;
     transform: translateY(-2px);
+}
+
+.transition-opacity:hover {
+    opacity: 1 !important;
+    transition: opacity 0.2s ease-in-out;
 }

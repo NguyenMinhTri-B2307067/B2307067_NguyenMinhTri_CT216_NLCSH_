@@ -1,0 +1,44 @@
+/* public/css/live-search.css */
+
+/* public/css/live-search.css */
+
+.search-item-hover:hover { 
+    background-color: #1F2937 !important; 
+}
+
+.search-item-hover:hover h6 { 
+    color: #66E8E8 !important; 
+}
+
+.border-dotted {
+    border-bottom: 1px dotted #4B5563; 
+}
+
+.search-item-hover:last-of-type {
+    border-bottom: none;
+}
+
+/* FIX LỖI BIẾN MẤT NAVBAR: Đảm bảo hộp kết quả bay nổi lên trên, không đẩy HTML khác */
+#search-results-box {
+    position: absolute !important;
+    top: 100% !important; /* Xổ ngay dưới thanh input */
+    left: 0 !important;
+    width: 100% !important;
+    z-index: 9999 !important; /* Ưu tiên hiển thị lớp trên cùng */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Custom Scrollbar */
+#search-results-box::-webkit-scrollbar {
+    width: 6px;
+}
+#search-results-box::-webkit-scrollbar-track {
+    background: #111827; 
+}
+#search-results-box::-webkit-scrollbar-thumb {
+    background: #4B5563; 
+    border-radius: 10px;
+}
+#search-results-box::-webkit-scrollbar-thumb:hover {
+    background: #66E8E8; 
+}
