@@ -49,12 +49,25 @@
 
 <div class="container mt-5 pb-5">
     <!-- CẬP NHẬT: Render Categories tự động từ Database -->
-    <div class="d-flex gap-3 mb-5 overflow-auto pb-2" style="white-space: nowrap;">
-        <a href="#" class="category-pill active">All Collections</a>
-        @foreach($categories as $category)
-            <a href="#" class="category-pill">{{ $category->name }}</a>
+    <div class="d-flex justify-content-center align-items-center gap-3 my-5">
+    
+    <!-- Nút All Collections (Mặc định cho trang chủ) -->
+    <a href="{{ url('/') }}" 
+       class="btn rounded-pill px-4 py-2 filter-pill {{ request()->is('/') ? 'active' : '' }}">
+        All Collections
+    </a>
+
+    <!-- Vòng lặp xuất các Category (Marvel, One Piece, Dragon Ball) -->
+    @isset($categories)
+        @foreach($categories as $cat)
+            <a href="{{ route('category.show', $cat->slug) }}" 
+               class="btn rounded-pill px-4 py-2 text-uppercase filter-pill {{ request()->is('category/'.$cat->slug) ? 'active' : '' }}">
+                {{ $cat->name }}
+            </a>
         @endforeach
-    </div>
+    @endisset
+
+</div>
 
     <!-- ==========================================
          SECTION 1: RECOMMENDED FOR YOU
@@ -77,11 +90,20 @@
                         </span>
                     </div>
                     
-                    <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : asset('storage/' . $product->image_url) }}" class="img-fluid rounded mb-3 w-100" style="object-fit: cover; height: 250px;" alt="{{ $product->name }}">
+                    <!-- 1. GẮN LINK VÀO HÌNH ẢNH -->
+                    <a href="{{ route('product.show', $product->slug) }}">
+                        <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : asset('storage/' . $product->image_url) }}" class="img-fluid rounded mb-3 w-100" style="object-fit: cover; height: 250px;" alt="{{ $product->name }}">
+                    </a>
                     
                     <div class="d-flex justify-content-between align-items-end">
                         <div>
-                            <h6 class="text-white fw-bold mb-1">{{ \Illuminate\Support\Str::limit($product->name, 20) }}</h6>
+                            <!-- 2. GẮN LINK VÀO TÊN SẢN PHẨM -->
+                            <h6 class="fw-bold mb-1">
+                                <a href="{{ route('product.show', $product->slug) }}" class="text-white text-decoration-none hover-cyan">
+                                    {{ \Illuminate\Support\Str::limit($product->name, 20) }}
+                                </a>
+                            </h6>
+                            
                             <span class="text-secondary">${{ number_format($product->price, 2) }}</span>
                         </div>
                         <button class="btn-cart-sm"><i class="bi bi-cart-plus"></i></button>
@@ -103,11 +125,6 @@
         @foreach($availableProducts as $product)
             <div class="col-12 col-md-6 col-lg-3">
                 <div class="product-card h-100 p-3 position-relative">
-                    <!-- Tem In Stock màu xanh lá -->
-                    <div class="position-absolute top-0 end-0 p-3 z-3">
-                        <span class="badge bg-success text-white" style="background-color: #198754 !important;">In Stock</span>
-                    </div>
-
                     <div class="position-absolute top-0 start-0 p-3 z-3">
                         <span class="badge bg-dark border border-secondary mb-1">
                             {{ strtoupper($product->series_name ?? 'COLLECTION') }}
@@ -117,11 +134,20 @@
                         </span>
                     </div>
                     
-                    <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : asset('storage/' . $product->image_url) }}" class="img-fluid rounded mb-3 w-100" style="object-fit: cover; height: 250px;" alt="{{ $product->name }}">
+                    <!-- 1. GẮN LINK VÀO HÌNH ẢNH -->
+                    <a href="{{ route('product.show', $product->slug) }}">
+                        <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : asset('storage/' . $product->image_url) }}" class="img-fluid rounded mb-3 w-100" style="object-fit: cover; height: 250px;" alt="{{ $product->name }}">
+                    </a>
                     
                     <div class="d-flex justify-content-between align-items-end">
                         <div>
-                            <h6 class="text-white fw-bold mb-1">{{ \Illuminate\Support\Str::limit($product->name, 20) }}</h6>
+                            <!-- 2. GẮN LINK VÀO TÊN SẢN PHẨM -->
+                            <h6 class="fw-bold mb-1">
+                                <a href="{{ route('product.show', $product->slug) }}" class="text-white text-decoration-none hover-cyan">
+                                    {{ \Illuminate\Support\Str::limit($product->name, 20) }}
+                                </a>
+                            </h6>
+                            
                             <span class="text-secondary">${{ number_format($product->price, 2) }}</span>
                         </div>
                         <button class="btn-cart-sm"><i class="bi bi-cart-plus"></i></button>
@@ -142,13 +168,7 @@
     <div class="row g-4 mb-5">
         @foreach($preOrderProducts as $product)
             <div class="col-12 col-md-6 col-lg-3">
-                <div class="product-card h-100 p-3 position-relative border-warning" style="border-color: rgba(255, 193, 7, 0.3) !important;">
-                    
-                    <!-- Tem Pre-order màu cam -->
-                    <div class="position-absolute top-0 end-0 p-3 z-3">
-                        <span class="badge bg-warning text-dark">Pre-Order</span>
-                    </div>
-
+                <div class="product-card h-100 p-3 position-relative">
                     <div class="position-absolute top-0 start-0 p-3 z-3">
                         <span class="badge bg-dark border border-secondary mb-1">
                             {{ strtoupper($product->series_name ?? 'COLLECTION') }}
@@ -158,15 +178,23 @@
                         </span>
                     </div>
                     
-                    <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : asset('storage/' . $product->image_url) }}" class="img-fluid rounded mb-3 w-100" style="object-fit: cover; height: 250px; filter: contrast(1.1);" alt="{{ $product->name }}">
+                    <!-- 1. GẮN LINK VÀO HÌNH ẢNH -->
+                    <a href="{{ route('product.show', $product->slug) }}">
+                        <img src="{{ \Illuminate\Support\Str::startsWith($product->image_url, 'http') ? $product->image_url : asset('storage/' . $product->image_url) }}" class="img-fluid rounded mb-3 w-100" style="object-fit: cover; height: 250px;" alt="{{ $product->name }}">
+                    </a>
                     
                     <div class="d-flex justify-content-between align-items-end">
                         <div>
-                            <h6 class="text-white fw-bold mb-1">{{ \Illuminate\Support\Str::limit($product->name, 20) }}</h6>
-                            <span class="text-warning fw-bold">${{ number_format($product->price, 2) }}</span>
+                            <!-- 2. GẮN LINK VÀO TÊN SẢN PHẨM -->
+                            <h6 class="fw-bold mb-1">
+                                <a href="{{ route('product.show', $product->slug) }}" class="text-white text-decoration-none hover-cyan">
+                                    {{ \Illuminate\Support\Str::limit($product->name, 20) }}
+                                </a>
+                            </h6>
+                            
+                            <span class="text-secondary">${{ number_format($product->price, 2) }}</span>
                         </div>
-                        <!-- Nút đặt cọc thay vì thêm vào giỏ hàng -->
-                        <button class="btn btn-outline-warning btn-sm rounded-3" style="font-size: 0.8rem; padding: 6px 12px;">Deposit</button>
+                        <button class="btn-cart-sm"><i class="bi bi-cart-plus"></i></button>
                     </div>
                 </div>
             </div>

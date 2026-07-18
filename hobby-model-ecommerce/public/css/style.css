@@ -131,3 +131,22 @@ body {
     color: #6e7681; /* Màu xám tối hơn link một chút */
     font-size: 0.8rem;
 }
+
+.filter-pill {
+    border: 1px solid #1F2937; /* Viền xám tối mặc định */
+    color: #A0AAB2; /* Chữ xám mờ */
+    background-color: transparent;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.filter-pill:hover {
+    border-color: #4B5563;
+    color: #FFFFFF;
+}
+
+/* Trạng thái Active giống hệt hình ông gửi */
+.filter-pill.active {
+    border-color: #66E8E8;
+    color: #66E8E8;
+}
