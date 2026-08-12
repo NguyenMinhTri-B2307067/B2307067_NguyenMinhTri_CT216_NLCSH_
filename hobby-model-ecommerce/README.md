@@ -1,127 +1,59 @@
-# Elite PC — PC Components, PC Builder, CRM & E-commerce
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-## Cấu trúc mã nguồn
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-```text
-hobby-model-ecommerce/
-├── frontend/   # Blade, JavaScript, CSS, Vite và public assets
-├── backend/    # Laravel, API, service, database, migration và test
-├── docs/       # Tài liệu dự án
-└── docker-compose.yml
-```
+## About Laravel
 
-Backend được cấu hình để đọc Blade và thư mục public từ `frontend`, do đó giao diện và nghiệp vụ được quản lý trong hai thư mục riêng nhưng vẫn chạy như một hệ thống thống nhất.
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-Niên luận cơ sở của **Nguyễn Minh Trí — B2307067**. Đây là hệ thống thương mại điện tử Laravel 12 cho cửa hàng linh kiện PC, có PC Builder, Mini CRM, loyalty, gợi ý sản phẩm và email automation. Giao diện và email hỗ trợ đầy đủ tiếng Việt/Anh.
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-## Chức năng
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-- Customer: đăng ký/đăng nhập/khôi phục mật khẩu, profile, catalog linh kiện, lọc theo socket/chuẩn RAM/form factor, recommendation, cart, checkout, theo dõi đơn và loyalty.
-- PC Builder: chọn 8 nhóm linh kiện, kiểm tra CPU–mainboard, RAM–mainboard, mainboard–case, GPU–case, CPU–cooler và công suất nguồn; thêm cả cấu hình vào giỏ trong một lần.
-- Admin: dashboard dùng dữ liệu database, CRUD sản phẩm, category/brand REST API, quản lý trạng thái đơn, Customer 360, RFM/segmentation, automation logs và trigger demo.
-- Backend: session cookie + CSRF, phân quyền/ownership, validation, transaction checkout và loyalty, cron hằng ngày, email theo ngôn ngữ khách hàng.
-- Dữ liệu demo: 24 linh kiện thuộc 8 nhóm, 12 khách hàng, 24 đơn hàng, lịch sử điểm và giỏ hàng bỏ quên.
+## Learning Laravel
 
-## Công nghệ và kiến trúc
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
 
-- PHP 8.2+, Laravel 12, Laravel Reverb, Laravel Echo, Eloquent ORM, Blade, Bootstrap 5, PostgreSQL 17.
-- Kiến trúc: Route → Controller → Service → Eloquent/Repository abstraction → Database.
-- Tài liệu thiết kế đầy đủ: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-- Đặc tả REST API: [docs/openapi.yaml](docs/openapi.yaml).
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-## Cài đặt
+## Laravel Sponsors
 
-Yêu cầu: PHP 8.2+, Composer và một database MySQL/PostgreSQL. Nếu máy đã có XAMPP/MySQL như môi trường hiện tại thì **không cần Docker**:
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-```bash
-cd backend
-composer install
-npm --prefix ../frontend install
-php artisan key:generate
-php artisan migrate --seed
-composer run dev
-```
+### Premium Partners
 
-Giữ cấu hình `DB_CONNECTION=mysql` và nhóm `DB_*` hiện có trong `.env`, sau đó mở `http://localhost:8000`. Lệnh `composer run dev` chạy đồng thời web server, queue worker, Reverb WebSocket và Vite trong một terminal.
+- **[Vehikl](https://vehikl.com)**
+- **[Tighten Co.](https://tighten.co)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Redberry](https://redberry.international/laravel-development)**
+- **[Active Logic](https://activelogic.com)**
 
-## Cập nhật theo thời gian thực
+## Contributing
 
-- Admin nhận thông báo ngay khi khách hàng tạo đơn mới.
-- Khách hàng nhận trạng thái mới và timeline được cập nhật ngay khi admin xử lý đơn.
-- Admin dashboard/danh sách đơn tự cập nhật trạng thái đang hiển thị.
-- Kênh đơn hàng là private channel; chỉ chủ đơn hoặc admin được phép đăng ký.
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-Broadcasting dùng Laravel Reverb + Laravel Echo. Queue worker và Reverb đã nằm trong `composer run dev`; không cần mở thêm terminal riêng. Các biến `BROADCAST_CONNECTION`, `REVERB_*` và `VITE_REVERB_*` nằm trong `.env.example`.
+## Code of Conduct
 
-Docker chỉ là lựa chọn thay thế để chạy PostgreSQL/Mailpit khi máy chưa có database:
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
-```bash
-docker compose up -d
-```
+## Security Vulnerabilities
 
-Khi dùng phương án này, cần cài Docker Desktop, chuyển `.env` sang PostgreSQL theo `.env.example` và bật extension `pdo_pgsql`. Mailpit sẽ ở `http://localhost:8025`. SQLite được dùng riêng cho kiểm thử tự động.
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
 
-## Chạy lịch automation
+## License
 
-Ở một terminal riêng:
-
-```bash
-cd backend
-php artisan schedule:work
-```
-
-Job `abandoned-cart-reminders` chạy mỗi ngày lúc 08:00. Admin có thể chạy thủ công trên trang Marketing Automation; cả hai cách dùng chung `MarketingAutomationService`.
-
-## Kiểm thử
-
-```bash
-cd backend
-php artisan test
-```
-
-Bộ test dùng SQLite in-memory, không tác động database local. Hiện có test cho PC Builder/compatibility, catalog seed, auth/authorization/i18n, search/filter/recommendation, cart/checkout/ownership, order transition, loyalty chống trùng, CRM/RFM và abandoned-cart anti-spam.
-
-## Tài khoản demo
-
-Chỉ dùng trong môi trường development sau khi chạy seed:
-
-| Vai trò | Email | Mật khẩu |
-|---|---|---|
-| Admin | `admin@example.com` | `Admin@123` |
-| Customer | `customer@example.com` | `Customer@123` |
-
-Customer demo có đơn hoàn tất, loyalty, lịch sử mua và một giỏ hàng cũ hơn 24 giờ.
-
-## Biến môi trường chính
-
-`DB_*`, `SESSION_*`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_FROM`, `FRONTEND_URL`, `CRM_HIGH_VALUE_THRESHOLD`. Không commit `.env` hay secrets. Với production, đặt `APP_DEBUG=false`, HTTPS, `SESSION_SECURE_COOKIE=true`, SMTP thật và chạy queue/scheduler bằng process manager.
-
-## Demo đề xuất
-
-1. Mở **Build PC** → chọn Ryzen 5 7600, mainboard B650, RAM DDR5 và các linh kiện còn lại → kiểm tra tương thích → thêm cả bộ vào giỏ.
-2. Thử đổi mainboard sang B760 để trình bày cảnh báo sai socket.
-3. Admin login → dashboard → mở đơn → chuyển tuần tự đến `COMPLETED` → kiểm tra điểm tự cộng.
-4. Admin → Customers → Customer 360 để xem spending, AOV, RFM, segment, favorite category/brand.
-5. Admin → Marketing Automation → trigger job → kiểm tra log và email VI/EN trong Mailpit.
-
-## Cấu trúc chính
-
-```text
-app/Http/Controllers       Web + REST controllers
-app/Services               Checkout, loyalty, CRM, recommendation, email, automation
-app/Models                 Eloquent entities
-database/migrations        Schema có FK/index/unique/timestamps
-database/seeders           Demo dataset
-lang/vi, lang/en           Toàn bộ UI translations
-resources/views            Customer + admin responsive UI
-routes/web.php             Web và /api endpoints
-routes/console.php         Scheduled automation
-tests/Feature              Integration tests
-docs                       Architecture + OpenAPI
-```
-
-## Giới hạn triển khai
-
-- Phương thức thanh toán hiện là COD/chuyển khoản, chưa tích hợp cổng thanh toán bên thứ ba vì nằm ngoài scope.
-- SMTP mặc định là `log`; đặt `MAIL_MAILER=smtp` để gửi thật.
-- Hình demo lấy từ URL công khai; production nên upload ảnh lên object storage/CDN riêng.
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -1,0 +1,152 @@
+/* --- CÀI ĐẶT CHUNG (Màu nền toàn trang) --- */
+body {
+    background-color: #0B1117; /* Màu nền đen nhám của giao diện */
+    color: #E5E7EB;
+}
+
+/* --- KHU VỰC HERO BANNER --- */
+.hero-section {
+    /* Nhớ thay 'mecha-bg.jpg' bằng tên ảnh thực tế của ông nhé */
+    background: linear-gradient(90deg, #0B1117 10%, rgba(11, 17, 23, 0.6) 50%, rgba(11, 17, 23, 0) 100%), 
+                url('https://wallpapercave.com/wp/wp6658282.jpg') center center/cover no-repeat;
+    padding: 120px 0;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #1F2937;
+}
+
+/* --- NÚT BẤM (BUTTONS) --- */
+.btn-cyan {
+    background-color: #B5F5F5; 
+    color: #0B1117; 
+    border: none;
+    box-shadow: 0 0 15px rgba(181, 245, 245, 0.15);
+    transition: all 0.3s ease;
+}
+.btn-cyan:hover {
+    background-color: #85EAEA;
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(181, 245, 245, 0.3);
+}
+
+.btn-outline-cyan {
+    background-color: transparent;
+    border: 1px solid #4B5563; 
+    color: #E5E7EB;
+    transition: all 0.3s ease;
+}
+.btn-outline-cyan:hover {
+    border-color: #B5F5F5;
+    color: #B5F5F5;
+    background-color: rgba(181, 245, 245, 0.05);
+}
+
+/* --- MENU PHÂN LOẠI (CATEGORY PILLS) --- */
+.category-pill {
+    color: #8B949E;
+    text-decoration: none;
+    padding: 8px 24px;
+    border: 1px solid #1F2937;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+.category-pill:hover, .category-pill.active {
+    color: #B5F5F5;
+    border-color: #B5F5F5;
+    background-color: rgba(181, 245, 245, 0.05);
+    box-shadow: 0 0 10px rgba(181, 245, 245, 0.1);
+}
+
+/* --- THẺ SẢN PHẨM (PRODUCT CARDS) --- */
+.product-card {
+    background-color: #141C25;
+    border: 1px solid #1F2937;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+.product-card:hover {
+    border-color: #4B5563;
+    transform: translateY(-5px);
+}
+
+/* Nhãn CRM Points */
+.badge-crm {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #fff;
+    display: inline-block;
+}
+
+/* Nút thêm vào giỏ hàng nhỏ */
+.btn-cart-sm {
+    background: transparent;
+    border: 1px solid #4B5563;
+    color: #B5F5F5;
+    border-radius: 8px;
+    padding: 6px 12px;
+    transition: 0.3s;
+}
+.btn-cart-sm:hover {
+    background: #B5F5F5;
+    color: #0B1117;
+}
+
+/* ==========================================
+   FOOTER TÙY CHỈNH
+========================================== */
+.custom-footer {
+    background-color: transparent; /* Hoặc màu nền tiệp với nền web của ông */
+    border-top: 1px solid #1F2937; /* Đường viền mờ phân cách ở trên cùng */
+}
+
+/* Chữ Elite Collect */
+.footer-brand {
+    color: #B5F5F5; /* Màu Cyan đồng bộ với Hero Section */
+    letter-spacing: 1px;
+}
+
+/* Các link điều hướng */
+.footer-link {
+    color: #8B949E; /* Màu xám nhạt */
+    text-decoration: none;
+    font-size: 0.75rem; /* Chữ nhỏ gọn */
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: #E5E7EB; /* Sáng lên khi di chuột vào */
+}
+
+/* Dòng chữ Copyright */
+.footer-copyright {
+    color: #6e7681; /* Màu xám tối hơn link một chút */
+    font-size: 0.8rem;
+}
+
+.filter-pill {
+    border: 1px solid #1F2937; /* Viền xám tối mặc định */
+    color: #A0AAB2; /* Chữ xám mờ */
+    background-color: transparent;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.filter-pill:hover {
+    border-color: #4B5563;
+    color: #FFFFFF;
+}
+
+/* Trạng thái Active giống hệt hình ông gửi */
+.filter-pill.active {
+    border-color: #66E8E8;
+    color: #66E8E8;
+}
