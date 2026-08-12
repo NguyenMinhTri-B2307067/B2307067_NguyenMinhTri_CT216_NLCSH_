@@ -1,0 +1,171 @@
+{
+  "input": "G:\\HK3-2026\\CT216H\\hobby-model-ecommerce\\tmp\\template-rewrite\\reference-template.docx",
+  "fonts_by_char_count": {
+    "Times New Roman": 138,
+    "Segoe UI Symbol": 2
+  },
+  "direct_run_formatting_runs": 233,
+  "direct_paragraph_formatting_paragraphs": 349,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 1,
+      "text": "MINISTRY OF EDUCATION AND TRAINING",
+      "style": "Normal"
+    },
+    {
+      "para_index": 2,
+      "text": "CAN THO UNIVERSITY",
+      "style": "Normal"
+    },
+    {
+      "para_index": 3,
+      "text": "COLLEGE OF INFORMATION AND COMMUNICATION TECHNOLOGY",
+      "style": "Normal"
+    },
+    {
+      "para_index": 5,
+      "text": "\ud83d\ude5e \ud83d\udd6e \ud83d\ude5c",
+      "style": "Normal"
+    },
+    {
+      "para_index": 10,
+      "text": "FOUNDATIONAL MAJOR PROJECT ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 11,
+      "text": "BACHELOR OF ENGINEERING IN",
+      "style": "Normal"
+    },
+    {
+      "para_index": 12,
+      "text": "  INFORMATION TECHNOLOGY ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 13,
+      "text": "(HIGH-QUALITY PROGRAM)",
+      "style": "Normal"
+    },
+    {
+      "para_index": 19,
+      "text": "PERSONAL ASSIGNMENT AND PROJECT MANAGEMENT WEB APPLICATION ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 26,
+      "text": "Student: Tran Thi Thuy Quynh",
+      "style": "Normal"
+    },
+    {
+      "para_index": 27,
+      "text": "Student ID: B2306680",
+      "style": "Normal"
+    },
+    {
+      "para_index": 28,
+      "text": "Class: 2023-2027 (K49)",
+      "style": "Normal"
+    },
+    {
+      "para_index": 32,
+      "text": "Can Tho, 08/2026",
+      "style": "Normal"
+    },
+    {
+      "para_index": 33,
+      "text": "MINISTRY OF EDUCATION AND TRAINING",
+      "style": "Normal"
+    },
+    {
+      "para_index": 34,
+      "text": "CAN THO UNIVERSITY",
+      "style": "Normal"
+    },
+    {
+      "para_index": 35,
+      "text": "COLLEGE OF INFORMATION AND COMMUNICATION TECHNOLOGY",
+      "style": "Normal"
+    },
+    {
+      "para_index": 36,
+      "text": "DEPARTMENT OF INFORMATION TECHNOLOGY",
+      "style": "Normal"
+    },
+    {
+      "para_index": 38,
+      "text": "\ud83d\ude5e \ud83d\udd6e \ud83d\ude5c",
+      "style": "Normal"
+    },
+    {
+      "para_index": 43,
+      "text": "FOUNDATIONAL MAJOR PROJECT ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 44,
+      "text": "BACHELOR OF ENGINEERING IN",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_run_formatting": [
+      {
+        "para_index": 1,
+        "run_text": "MINISTRY OF EDUCATION AND TRAINING",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "run_text": "CAN THO UNIVERSITY",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "COLLEGE OF INFORMATION AND COMMUNICATION TECHNOLOGY",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "\ud83d\ude5e ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "\ud83d\udd6e",
+        "style": "Normal"
+      }
+    ],
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 2,
+        "text": "CAN THO UNIVERSITY",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "text": "COLLEGE OF INFORMATION AND COMMUNICATION TECHNOLOGY",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "text": "\ud83d\ude5e \ud83d\udd6e \ud83d\ude5c",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "text": "",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}
