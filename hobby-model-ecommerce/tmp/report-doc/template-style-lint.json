@@ -1,0 +1,168 @@
+{
+  "input": "G:\\HK3-2026\\CT216H\\hobby-model-ecommerce\\tmp\\report-doc\\template.docx",
+  "fonts_by_char_count": {},
+  "direct_run_formatting_runs": 236,
+  "direct_paragraph_formatting_paragraphs": 45,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 4,
+      "text": "TR\u01af\u1edcNG \u0110\u1ea0I H\u1eccC C\u1ea6N TH\u01a0",
+      "style": "Normal"
+    },
+    {
+      "para_index": 5,
+      "text": "TR\u01af\u1edcNG C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN & TRUY\u1ec0N TH\u00d4NG",
+      "style": "Normal"
+    },
+    {
+      "para_index": 12,
+      "text": "LU\u1eacN V\u0102N T\u1ed0T NGHI\u1ec6P \u0110\u1ea0I H\u1eccC/NI\u00caN LU\u1eacN/TI\u1ec2U LU\u1eacN",
+      "style": "Normal"
+    },
+    {
+      "para_index": 13,
+      "text": "NG\u00c0NH C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN",
+      "style": "Normal"
+    },
+    {
+      "para_index": 20,
+      "text": "\u0110\u1ec1 t\u00e0i",
+      "style": "Normal"
+    },
+    {
+      "para_index": 22,
+      "text": "T\u00caN \u0110\u1ec0 T\u00c0I ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 28,
+      "text": "Sinh vi\u00ean: H\u1ecd v\u00e0 t\u00ean",
+      "style": "Normal"
+    },
+    {
+      "para_index": 29,
+      "text": "M\u00e3 s\u1ed1: 123453454",
+      "style": "Normal"
+    },
+    {
+      "para_index": 30,
+      "text": "Kh\u00f3a: Kxy",
+      "style": "Normal"
+    },
+    {
+      "para_index": 41,
+      "text": "C\u1ea7n Th\u01a1, XX/201Y",
+      "style": "Normal"
+    },
+    {
+      "para_index": 45,
+      "text": "TR\u01af\u1edcNG \u0110\u1ea0I H\u1eccC C\u1ea6N TH\u01a0",
+      "style": "Normal"
+    },
+    {
+      "para_index": 46,
+      "text": "TR\u01af\u1edcNG C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN & TRUY\u1ec0N TH\u00d4NG",
+      "style": "Normal"
+    },
+    {
+      "para_index": 47,
+      "text": "KHOA C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN",
+      "style": "Normal"
+    },
+    {
+      "para_index": 53,
+      "text": "LU\u1eacN V\u0102N T\u1ed0T NGHI\u1ec6P \u0110\u1ea0I H\u1eccC/NI\u00caN LU\u1eacN/TI\u1ec2U LU\u1eacN",
+      "style": "Normal"
+    },
+    {
+      "para_index": 54,
+      "text": "NG\u00c0NH C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN",
+      "style": "Normal"
+    },
+    {
+      "para_index": 61,
+      "text": "\u0110\u1ec1 t\u00e0i",
+      "style": "Normal"
+    },
+    {
+      "para_index": 63,
+      "text": "T\u00caN \u0110\u1ec0 T\u00c0I ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 70,
+      "text": "         Ng\u01b0\u1eddi h\u01b0\u1edbng d\u1eabn                                     Sinh vi\u00ean th\u1ef1c hi\u1ec7n",
+      "style": "Normal"
+    },
+    {
+      "para_index": 71,
+      "text": "      TS. TR\u1ea6N C\u00d4NG \u00c1N                                         H\u1ecd v\u00e0 t\u00ean ",
+      "style": "Normal"
+    },
+    {
+      "para_index": 72,
+      "text": "                                                                                 M\u00e3 s\u1ed1: 123456",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 3,
+        "text": "B\u1ed8 GI\u00c1O D\u1ee4C V\u00c0 \u0110\u00c0O T\u1ea0O",
+        "style": "Heading 1"
+      },
+      {
+        "para_index": 4,
+        "text": "TR\u01af\u1edcNG \u0110\u1ea0I H\u1eccC C\u1ea6N TH\u01a0",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "text": "TR\u01af\u1edcNG C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN & TRUY\u1ec0N TH\u00d4NG",
+        "style": "Normal"
+      },
+      {
+        "para_index": 13,
+        "text": "NG\u00c0NH C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN",
+        "style": "Normal"
+      },
+      {
+        "para_index": 44,
+        "text": "B\u1ed8 GI\u00c1O D\u1ee4C V\u00c0 \u0110\u00c0O T\u1ea0O",
+        "style": "Heading 1"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 3,
+        "run_text": "B\u1ed8 GI\u00c1O D\u1ee4C V\u00c0 \u0110\u00c0O T\u1ea0O",
+        "style": "Heading 1"
+      },
+      {
+        "para_index": 4,
+        "run_text": "TR\u01af\u1edcNG \u0110\u1ea0I H\u1eccC C\u1ea6N TH\u01a0",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "TR\u01af\u1edcNG",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": " C\u00d4NG NGH\u1ec6 TH\u00d4NG TIN & TRUY\u1ec0N TH\u00d4NG",
+        "style": "Normal"
+      },
+      {
+        "para_index": 12,
+        "run_text": "LU\u1eacN V\u0102N T\u1ed0T NGHI\u1ec6P \u0110\u1ea0I H\u1eccC/NI\u00caN LU\u1eacN/TI\u1ec2U LU\u1eacN",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}
